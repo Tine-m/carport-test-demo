@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Forespørgsel sendt</title></head>
+<body>
+<h1>Forespørgsel sendt</h1>
+<p>Nummer: <span th:text="${order.id}"></span></p>
+<p>Mål (cm): <span th:text="${order.width}"></span> × <span th:text="${order.length}"></span> × <span
+        th:text="${order.height}"></span></p>
+<h2>Demo: udsnit af stykliste (ikke kundeadgang i det rigtige system)</h2>
+<p>Stolpelængde: <span th:text="${postLength}"></span> cm</p>
+<p>Spærlængde: <span th:text="${rafterLength}"></span> cm</p><a href="/">Ny forespørgsel</a></body>
+</html>

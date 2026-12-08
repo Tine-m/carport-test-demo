@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bestil carport</title></head>
+<body>
+<h1>Bestil carport</h1>
+<p th:if="${!error.isEmpty()}" th:text="${error}" role="alert"></p>
+<form method="post" action="/orders">
+    <p><label>Bredde (cm) <select name="width">
+        <option value="">Vælg</option>
+        <option th:each="n : ${widths}" th:value="${n}" th:text="${n}" th:selected="${n.toString() == width}"></option>
+    </select></label></p>
+    <p><label>Længde (cm) <select name="length">
+        <option value="">Vælg</option>
+        <option th:each="n : ${lengths}" th:value="${n}" th:text="${n}"
+                th:selected="${n.toString() == length}"></option>
+    </select></label></p>
+    <p><label>Højde (cm) <input name="height" type="number" th:value="${height}"></label></p>
+    <button>Send forespørgsel</button>
+</form>
+</body>
+</html>
