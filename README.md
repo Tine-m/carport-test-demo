@@ -57,22 +57,3 @@ disse materialedimensioner.
 
 Kun lokale demo-loginoplysninger er hardkodet. Brug ikke disse i produktion. Testen nulstiller test.orders før hver test.
 
-## Demonstrationsrækkefølge
-- 0–5 min: Vis US-1 og US-5 samt docs/UAT.md. Forklar forskellen mellem testtyper.
-- 5–15 min: Åbn CarportValidator og CarportValidatorTest. Vis @CsvSource og forventede resultater. Kør uden database. Fjern midlertidigt `width % 30 == 0` og se testen fejle; gendan koden.
-- 15–25 min: Start PostgreSQL. Vis Main, ConnectionPool, OrderMapper og OrderMapperIT. Sammenlign currentSchema=public og test. Vis @BeforeEach (TRUNCATE + INSERT), @AfterEach og tests. Forklar at CHECK-constraints er en bevidst ekstra beskyttelse i demoen, ikke et dokumenteret krav om databasevalidering. Vis SQLState 23514.
-- 25–35 min: Vis OrderService.calculatePostLengthBefore og integrationstesten. Sammenlign med calculatePostLength og CarportCalculatorTest. Beregningslogikken kan nu testes uden database, men service-metoden som helhed kræver stadig mapper/database. Begge versioner findes side om side kun til demonstration.
-- 35–42 min: Start Main, udfør UAT-eksempler i browseren. Registrer faktiske resultater. Diskutér den bevidste afvigelse ved fejlbesked.
-- 42–45 min: Vis dokumentationstabellen nedenfor. Diskutér hvorfor grønne tests ikke alene betyder at story er accepteret.
-
-## Dokumentationseksempel
-| Klasse | Metode | Type | Dækning af cases |
-|---|---|---|---|
-| CarportValidator | isValidWidth, isValidLength | Unit | Gyldige, ugyldige, grænser, trin |
-| CarportCalculator | calculatePostLength, calculateRafterLength | Unit | Kendte mål og forventede længder |
-| OrderMapper | insertOrder | Integration | Lagring, min/max, CHECK-afvisning |
-| OrderMapper | getOrderById | Integration | Kendt og ukendt ID |
-| OrderService | calculatePostLengthBefore, calculatePostLength | Integration | Samme resultat med kendte data |
-
-## Afgrænsninger
-Kun bredde, længde og højde samt to simple materialelængder. Ingen bruger, redskabsrum, pris, fuld stykliste eller autorisation. Højde > 0 er en demoregel, ikke en fastlagt Fog-regel. US-5 vises som et mærket demo-udsnit på bekræftelsessiden, ikke som den rigtige sælgerfunktion. US-1-AK5 kræver feltvis fejlbesked; demoen har bevidst kun fælles fejlbesked, så en UAT kan afsløre forskellen. Ingen påstand om at hele stories er opfyldt. Koden er ikke kørt med Maven/PostgreSQL i genereringsmiljøet.
