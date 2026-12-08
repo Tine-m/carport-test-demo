@@ -51,9 +51,8 @@ disse materialedimensioner.
 ## Start i IntelliJ
 1. Åbn mappen som Maven-projekt, vælg JDK 21 og importér Maven-afhængigheder.
 2. Kør `docker compose up -d --wait` i projektmappen. PostgreSQL er lokal på port 15432. SQL-scriptet opretter public og test ved første initialisering.
-3. Kør `app.Main` (eller `mvn exec:java` efter `mvn compile`). Åbn http://localhost:7070.
-4. Kør `mvn test` (unit tests, ingen database nødvendig). Kør `mvn verify` (unit + integration, kræver PostgreSQL). I IntelliJ kan begge testklasser og OrderMapperIT køres direkte.
+3. Kør `app.Main` (eller `mvn exec:java` efter `mvn compile`). 
+4. Åbn http://localhost:7070.
+4. Kør unit tests (ingen database nødvendig). Kør integrationtests (kræver PostgreSQL).
 5. Stop Main og kør `docker compose down` efter demoen. `docker compose down -v` sletter den lokale demodatabase; brug kun hvis du vil starte forfra.
-
-Kun lokale demo-loginoplysninger er hardkodet. Brug ikke disse i produktion. Testen nulstiller test.orders før hver test.
 
