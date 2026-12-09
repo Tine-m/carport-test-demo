@@ -9,7 +9,7 @@ import java.sql.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class OrderMapperIT {
-    private ConnectionPool connectionPool;
+    private static ConnectionPool connectionPool;
     private OrderMapper mapper;
 
     @BeforeEach
@@ -31,8 +31,8 @@ class OrderMapperIT {
         }
     }
 
-    @AfterEach
-    void tearDown() {
+    @AfterAll
+    static void tearDown() {
         if (connectionPool != null) connectionPool.close();
     }
 

@@ -23,7 +23,7 @@ public class Main {
         }
 
         ConnectionPool connectionPool = new ConnectionPool(url, user, password);
-        OrderMapper mapper = new OrderMapper(connectionPool);
+        OrderMapper mapper = new OrderMapper(connectionPool); //dependency injection
         OrderService service = new OrderService(mapper);
         OrderController controller = new OrderController(service);
         Javalin app = Javalin.create(config ->
